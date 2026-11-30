@@ -1,0 +1,28 @@
+
+# Materiais acadêmicos privados
+materiais/
+interacoes_ia/
+relatorio/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Editores
+.vscode/
+.idea/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos temporários
+*.tmp
+~$*

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Laboratório virtual de computação quântica">
+
+    <title>QuantumLab | Computação Quântica</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">⚛</div>
+
+            <div>
+                <h1>QuantumLab</h1>
+                <p>Laboratório de Computação Quântica</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Simulação local
+        </div>
+    </header>
+
+    <!-- NAVEGAÇÃO -->
+    <nav class="navigation" aria-label="Módulos do laboratório">
+
+        <button class="nav-button active" data-tab="simulator">
+            Simulador Quântico
+        </button>
+
+        <button class="nav-button" data-tab="entanglement">
+            Emaranhamento
+        </button>
+
+        <button class="nav-button" data-tab="grover">
+            Algoritmo de Grover
+        </button>
+
+        <button class="nav-button" data-tab="bb84">
+            Protocolo BB84
+        </button>
+
+        <button class="nav-button" data-tab="theory">
+            Fundamentação Teórica
+        </button>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- MÓDULO 1: SIMULADOR -->
+        <section id="simulator" class="tab-content active">
+
+            <div class="section-heading">
+                <h2>Simulador Quântico</h2>
+                <p>
+                    Construa circuitos e observe a evolução
+                    matemática de um qubit.
+                </p>
+            </div>
+
+            <!-- INDICADORES -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span>Qubits</span>
+                    <strong>01</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Portas aplicadas</span>
+                    <strong id="gate-count">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Estado atual</span>
+                    <strong id="current-state">|0⟩</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Normalização</span>
+                    <strong id="normalization">1.0000</strong>
+                </article>
+
+            </div>
+
+            <!-- CONSTRUTOR DE CIRCUITOS -->
+            <article class="panel">
+
+                <div class="panel-header">
+                    <h3>Construtor de circuitos</h3>
+
+                    <button id="reset-circuit" class="button secondary">
+                        Reiniciar
+                    </button>
+                </div>
+
+                <div class="circuit">
+
+                    <span class="initial-state">|0⟩</span>
+
+                    <div id="circuit-gates" class="circuit-gates">
+                    </div>
+
+                    <span class="measurement-symbol">M</span>
+
+                </div>
+
+                <h4>Portas quânticas disponíveis</h4>
+
+                <div class="gate-buttons">
+
+                    <button class="gate-button" data-gate="H">
+                        <strong>H</strong>
+                        <small>Hadamard</small>
+                    </button>
+
+                    <button class="gate-button" data-gate="X">
+                        <strong>X</strong>
+                        <small>Pauli-X</small>
+                    </button>
+
+                    <button class="gate-button" data-gate="Y">
+                        <strong>Y</strong>
+                        <small>Pauli-Y</small>
+                    </button>
+
+                    <button class="gate-button" data-gate="Z">
+                        <strong>Z</strong>
+                        <small>Pauli-Z</small>
+                    </button>
+
+                    <button class="gate-button" data-gate="S">
+                        <strong>S</strong>
+                        <small>Fase π/2</small>
+                    </button>
+
+                    <button class="gate-button" data-gate="T">
+                        <strong>T</strong>
+                        <small>Fase π/4</small>
+                    </button>
+
+                </div>
+
+                <div class="action-buttons">
+
+                    <button id="undo-gate" class="button secondary">
+                        Desfazer
+                    </button>
+
+                    <button id="measure-qubit" class="button primary">
+                        Medir qubit
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- EXPERIMENTOS PREDEFINIDOS -->
+            <article class="panel">
+
+                <h3>Experimentos predefinidos</h3>
+
+                <p>
+                    Execute sequências para analisar
+                    fenômenos quânticos.
+                </p>
+
+                <div class="experiment-buttons">
+
+                    <button class="button secondary" data-experiment="H">
+                        Superposição (H)
+                    </button>
+
+                    <button class="button secondary" data-experiment="HH">
+                        Reversibilidade (HH)
+                    </button>
+
+                    <button class="button secondary" data-experiment="HZH">
+                        Interferência (HZH)
+                    </button>
+
+                    <button class="button secondary" data-experiment="HZ">
+                        Fase relativa (HZ)
+                    </button>
+
+                    <button class="button secondary" data-experiment="ZH">
+                        Ordem das portas (ZH)
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- VISUALIZAÇÕES -->
+            <div class="two-column-grid">
+
+                <article class="panel">
+
+                    <h3>Esfera de Bloch</h3>
+
+                    <p>Representação geométrica do qubit.</p>
+
+                    <canvas id="bloch-canvas" width="420" height="360" aria-label="Esfera de Bloch">
+                    </canvas>
+
+                    <div class="coordinates">
+                        <span id="bloch-x">X: 0.000</span>
+                        <span id="bloch-y">Y: 0.000</span>
+                        <span id="bloch-z">Z: 1.000</span>
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Probabilidades de medição</h3>
+
+                    <div class="probability-chart">
+
+                        <div class="probability-item">
+
+                            <div class="bar-track">
+                                <div id="probability-bar-0" class="probability-bar state-zero">
+                                </div>
+                            </div>
+
+                            <strong id="probability-0">100%</strong>
+                            <span>|0⟩</span>
+
+                        </div>
+
+                        <div class="probability-item">
+
+                            <div class="bar-track">
+                                <div id="probability-bar-1" class="probability-bar state-one">
+                                </div>
+                            </div>
+
+                            <strong id="probability-1">0%</strong>
+                            <span>|1⟩</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- VETOR DE ESTADO -->
+            <article class="panel">
+
+                <h3>Vetor de estado quântico</h3>
+
+                <div id="state-vector" class="equation">
+                    |ψ⟩ = 1|0⟩ + 0|1⟩
+                </div>
+
+                <div class="two-column-grid">
+
+                    <div class="info-card">
+                        <span>Amplitude α</span>
+                        <strong id="amplitude-alpha">1 + 0i</strong>
+                    </div>
+
+                    <div class="info-card">
+                        <span>Amplitude β</span>
+                        <strong id="amplitude-beta">0 + 0i</strong>
+                    </div>
+
+                </div>
+
+                <p id="measurement-result" class="result-message" aria-live="polite">
+                    Nenhuma medição realizada.
+                </p>
+
+            </article>
+
+            <!-- MATRIZ -->
+            <article class="panel">
+
+                <h3>Último operador aplicado</h3>
+
+                <div id="gate-matrix" class="matrix-display">
+                    Nenhuma porta aplicada.
+                </div>
+
+                <p id="gate-description">
+                    Selecione uma porta quântica para começar.
+                </p>
+
+            </article>
+
+            <!-- HISTÓRICO -->
+            <article class="panel">
+
+                <h3>Histórico de operações</h3>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Etapa</th>
+                                <th>Operação</th>
+                                <th>Amplitude α</th>
+                                <th>Amplitude β</th>
+                                <th>P(0)</th>
+                                <th>P(1)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="operation-history">
+                            <tr>
+                                <td>0</td>
+                                <td>Estado inicial</td>
+                                <td>1</td>
+                                <td>0</td>
+                                <td>100%</td>
+                                <td>0%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- MÓDULO 2: EMARANHAMENTO -->
+        <section id="entanglement" class="tab-content" hidden>
+
+            <div class="section-heading">
+                <h2>Emaranhamento Quântico</h2>
+                <p>
+                    Analise sistemas de dois qubits,
+                    produtos tensoriais e estados de Bell.
+                </p>
+            </div>
+
+            <article class="panel">
+
+                <h3>Construção do estado de Bell</h3>
+
+                <div class="bell-circuit">
+
+                    <div class="qubit-line">
+                        <span>q₀ |0⟩</span>
+                        <span class="circuit-gate">H</span>
+                        <span class="control-point">●</span>
+                    </div>
+
+                    <div class="qubit-line">
+                        <span>q₁ |0⟩</span>
+                        <span class="circuit-gate empty">I</span>
+                        <span class="target-point">⊕</span>
+                    </div>
+
+                </div>
+
+                <div class="action-buttons">
+
+                    <button id="bell-hadamard" class="button secondary">
+                        Aplicar H em q₀
+                    </button>
+
+                    <button id="bell-cnot" class="button secondary">
+                        Aplicar CNOT
+                    </button>
+
+                    <button id="bell-execute" class="button primary">
+                        Gerar estado de Bell
+                    </button>
+
+                    <button id="bell-reset" class="button secondary">
+                        Reiniciar
+                    </button>
+
+                </div>
+
+                <div id="bell-state" class="equation">
+                    |ψ⟩ = |00⟩
+                </div>
+
+            </article>
+
+            <article class="panel">
+
+                <h3>Probabilidades dos estados</h3>
+
+                <div id="bell-probabilities" class="state-probabilities">
+                </div>
+
+                <button id="bell-measure" class="button primary">
+                    Medir os dois qubits
+                </button>
+
+                <p id="bell-result" class="result-message" aria-live="polite">
+                    Nenhuma medição realizada.
+                </p>
+
+            </article>
+
+            <article class="panel">
+
+                <h3>Análise matemática</h3>
+
+                <div id="bell-explanation">
+                    O sistema começa no estado |00⟩.
+                    Aplique as portas para observar sua evolução.
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- MÓDULO 3: GROVER -->
+        <section id="grover" class="tab-content" hidden>
+
+            <div class="section-heading">
+                <h2>Algoritmo de Grover</h2>
+                <p>
+                    Busca quântica entre quatro possibilidades
+                    utilizando amplificação de amplitudes.
+                </p>
+            </div>
+
+            <article class="panel">
+
+                <h3>Configuração do experimento</h3>
+
+                <label for="grover-target">
+                    Estado marcado pelo oráculo
+                </label>
+
+                <select id="grover-target">
+                    <option value="0">|00⟩</option>
+                    <option value="1">|01⟩</option>
+                    <option value="2" selected>|10⟩</option>
+                    <option value="3">|11⟩</option>
+                </select>
+
+                <div class="action-buttons">
+
+                    <button id="grover-start" class="button primary">
+                        Iniciar superposição
+                    </button>
+
+                    <button id="grover-oracle" class="button secondary">
+                        Aplicar oráculo
+                    </button>
+
+                    <button id="grover-diffusion" class="button secondary">
+                        Aplicar difusão
+                    </button>
+
+                    <button id="grover-reset" class="button secondary">
+                        Reiniciar
+                    </button>
+
+                </div>
+
+            </article>
+
+            <div class="two-column-grid">
+
+                <article class="panel">
+
+                    <h3>Amplitudes dos estados</h3>
+
+                    <canvas id="grover-amplitudes" width="420" height="320" aria-label="Amplitudes de Grover">
+                    </canvas>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Probabilidades de medição</h3>
+
+                    <canvas id="grover-probabilities" width="420" height="320" aria-label="Probabilidades de Grover">
+                    </canvas>
+
+                </article>
+
+            </div>
+
+            <article class="panel">
+
+                <h3>Resultado matemático</h3>
+
+                <div id="grover-state" class="equation">
+                    |ψ⟩ = |00⟩
+                </div>
+
+                <p id="grover-average">
+                    Média das amplitudes: —
+                </p>
+
+                <p id="grover-explanation">
+                    Inicie a simulação para criar uma
+                    superposição uniforme.
+                </p>
+
+                <div id="grover-result" class="result-message" aria-live="polite">
+                    Aguardando execução.
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- MÓDULO 4: BB84 -->
+        <section id="bb84" class="tab-content" hidden>
+
+            <div class="section-heading">
+                <h2>Protocolo BB84</h2>
+                <p>
+                    Demonstração de distribuição quântica
+                    de chaves criptográficas.
+                </p>
+            </div>
+
+            <article class="panel">
+
+                <h3>Configuração da transmissão</h3>
+
+                <div class="form-group">
+
+                    <label for="bb84-bit-count">
+                        Quantidade de bits
+                    </label>
+
+                    <input type="number" id="bb84-bit-count" min="4" max="100" value="16">
+
+                </div>
+
+                <label class="checkbox-label">
+
+                    <input type="checkbox" id="bb84-eve">
+
+                    Simular interceptação por Eve
+
+                </label>
+
+                <div class="action-buttons">
+
+                    <button id="bb84-execute" class="button primary">
+                        Executar protocolo
+                    </button>
+
+                    <button id="bb84-reset" class="button secondary">
+                        Reiniciar
+                    </button>
+
+                </div>
+
+            </article>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span>Bits enviados</span>
+                    <strong id="bb84-sent">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Bases coincidentes</span>
+                    <strong id="bb84-matches">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Taxa de erro (QBER)</span>
+                    <strong id="bb84-qber">—</strong>
+                </article>
+
+            </div>
+
+            <article class="panel">
+
+                <h3>Transmissão entre Alice e Bob</h3>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Posição</th>
+                                <th>Bit de Alice</th>
+                                <th>Base de Alice</th>
+                                <th>Base de Eve</th>
+                                <th>Base de Bob</th>
+                                <th>Bit de Bob</th>
+                                <th>Coincidência</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bb84-table"></tbody>
+                    </table>
+
+                </div>
+
+            </article>
+
+            <article class="panel">
+
+                <h3>Chaves após seleção de bases</h3>
+
+                <p>Alice:</p>
+                <div id="bb84-alice-key" class="key-display">
+                    —
+                </div>
+
+                <p>Bob:</p>
+                <div id="bb84-bob-key" class="key-display">
+                    —
+                </div>
+
+                <p id="bb84-result" class="result-message" aria-live="polite">
+                    Aguardando transmissão.
+                </p>
+
+                <p class="notice">
+                    Esta é uma simulação didática. As chaves
+                    apresentadas não devem ser utilizadas
+                    para criptografia real.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- MÓDULO 5: FUNDAMENTAÇÃO TEÓRICA -->
+        <section id="theory" class="tab-content" hidden>
+
+            <div class="section-heading">
+                <h2>Fundamentação Teórica</h2>
+                <p>
+                    Conceitos fundamentais estudados
+                    durante o desenvolvimento do projeto.
+                </p>
+            </div>
+
+            <div class="theory-grid">
+
+                <article class="panel">
+                    <h3>01 — Suporte físico</h3>
+                    <p>
+                        Bits clássicos e qubits, sistemas
+                        físicos, controle e refrigeração.
+                    </p>
+                </article>
+
+                <article class="panel">
+                    <h3>02 — Estados quânticos</h3>
+                    <p>
+                        Amplitudes complexas, probabilidades,
+                        fase relativa e esfera de Bloch.
+                    </p>
+                    <div class="equation">
+                        |ψ⟩ = α|0⟩ + β|1⟩
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <h3>03 — Portas e operadores</h3>
+                    <p>
+                        Matrizes unitárias, ordem das operações
+                        e interferência quântica.
+                    </p>
+                    <div class="equation">HZH = X</div>
+                </article>
+
+                <article class="panel">
+                    <h3>04 — Álgebra tensorial</h3>
+                    <p>
+                        Sistemas compostos, portas controladas
+                        e emaranhamento.
+                    </p>
+                    <div class="equation">
+                        |Φ⁺⟩ = (|00⟩ + |11⟩)/√2
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <h3>05 — Algoritmo de Grover</h3>
+                    <p>
+                        Busca quântica por meio de oráculos
+                        e amplificação de amplitudes.
+                    </p>
+                </article>
+
+                <article class="panel">
+                    <h3>06 — Criptografia quântica</h3>
+                    <p>
+                        Protocolo BB84 e algoritmo de Shor.
+                    </p>
+                </article>
+
+                <article class="panel">
+                    <h3>07 — Limitações físicas</h3>
+                    <p>
+                        Decoerência, correção de erros,
+                        escalabilidade e simulação clássica.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+
+        <p>QuantumLab — Laboratório de Computação Quântica</p>
+
+        <p>
+            Ciência da Computação | UNINASSAU
+        </p>
+
+        <p>
+            Tópicos Avançados em Ciência da Computação — 2026
+        </p>
+
+        <p>
+            Simulador clássico de sistemas quânticos ideais.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
